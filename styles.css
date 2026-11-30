@@ -1,0 +1,216 @@
+/**
+ * @file style.css
+ * @author Jo Cichon
+ *
+ * Project: AuraFx (migraine aura visualization)
+ *
+ * Provides migraine-friendly layout and visual styling for the
+ * AuraFx browser-based frontend prototype.
+ */
+
+:root {
+  --bg-main: #dfe7e2;
+  --bg-panel: #edf2ef;
+
+  --accent: #6f9c95;
+  --accent-dark: #4f736d;
+
+  --text-main: #2f3a38;
+  --text-soft: #5f6d69;
+
+  --border-soft: #c7d4cf;
+  --shadow-soft: 0 18px 35px rgba(60, 80, 76, 0.12);
+
+  --canvas-bg: #1f2625;
+  --canvas-border: #34413e;
+
+  --status-bg: #d9e8e4;
+  --note-bg: #eef1df;
+  --note-text: #555d45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #e7efeb 0%,
+    var(--bg-main) 100%
+  );
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+
+.app-shell {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.video-card,
+.control-card {
+  background: rgba(237, 242, 239, 0.94);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.video-card {
+  padding: 18px;
+}
+
+.video-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 16px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.status-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--status-bg);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.canvas-wrap {
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--canvas-border);
+}
+
+canvas {
+  width: 100%;
+  display: block;
+}
+
+video {
+  display: none;
+}
+
+.preset-grid {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.preset-button {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.preset-button:hover {
+  background: #c8ddd8;
+}
+
+.control-card {
+  padding: 22px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.control-description {
+  margin: 0 0 22px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+.control-group {
+  margin-bottom: 22px;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.button-row {
+  width: 100%;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #f4f7f5;
+  background: var(--accent);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-dark);
+}
+
+button.secondary {
+  background: #d9e8e4;
+  color: var(--accent-dark);
+}
+
+.note {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--note-bg);
+  color: var(--note-text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 850px) {
+  body {
+    padding: 18px;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .video-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

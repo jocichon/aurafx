@@ -1,0 +1,128 @@
+<!--
+  @file index.html
+  @author Jo Cichon
+
+  Project: AuraFx (migraine aura visualization)
+
+  Browser-based frontend prototype for AuraFx with mobile-first design.
+  Captures webcam input, renders it to a canvas, and applies
+  migraine-aura-inspired visual effects using JavaScript.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+  <title>AuraFx Prototype</title>
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="video-card">
+      <div class="video-header">
+        <div>
+          <h1>AuraFx</h1>
+          <p class="subtitle">Migraine Aura Visualization Prototype</p>
+        </div>
+            <div class="preset-grid">
+              <button class="preset-button" data-preset="reset">Reset</button>
+              <button class="preset-button" data-preset="classic">Classic Aura</button>
+              <button class="preset-button" data-preset="distorted">Distortions</button>
+            </div>
+        </div>
+
+      <div class="canvas-wrap">
+        <video id="sourceVideo" autoplay playsinline></video>
+        <canvas id="outputCanvas" width="640" height="480"></canvas>
+      </div>
+      <div id="status" class="status-pill">Camera starting...</div>
+    </section>
+
+    <aside class="control-card">
+      <h2>Aura Controls</h2>
+      <p class="control-description">
+        Adjustable Visual Effects
+      </p>
+
+      <div class="control-group">
+        <label for="fortificationStrength">
+          <span>Fortification Spectra</span>
+          <span id="fortificationValue">0</span>
+        </label>
+        <input id="fortificationStrength" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="flashStrength">
+          <span>Flashes / Sparks</span>
+          <span id="flashValue">0</span>
+        </label>
+        <input id="flashStrength" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="scotomaRadius">
+          <span>Scotoma</span>
+          <span id="scotomaValue">0</span>
+        </label>
+        <input id="scotomaRadius" type="range" min="0" max="200" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="verticalDistortion">
+          <span>Vertical Color Distortion</span>
+          <span id="verticalValue">0</span>
+        </label>
+        <input id="verticalDistortion" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="photophobiaStrength">
+          <span>Light Sensitivity</span>
+          <span id="photophobiaValue">0</span>
+        </label>
+        <input id="photophobiaStrength" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="desaturationAmount">
+          <span>Desaturation</span>
+          <span id="desaturationValue">0</span>
+        </label>
+        <input id="desaturationAmount" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="shimmerAmount">
+          <span>Shimmer</span>
+          <span id="shimmerValue">0</span>
+        </label>
+        <input id="shimmerAmount" type="range" min="0" max="30" value="0">
+      </div>
+
+      <div class="control-group">
+        <label for="snowIntensity">
+          <span>Visual Snow</span>
+          <span id="snowValue">5</span>
+        </label>
+        <input id="snowIntensity" type="range" min="0" max="50" value="0">
+      </div>
+
+      <div class="button-row">
+        <button id="toggleEffect">Effect On</button>
+        <button id="snapshotButton" class="secondary">Snapshot</button>
+      </div>
+
+    <div class="note">
+      The snapshot feature downloads a png image of the current aura settings
+    </div>
+    </aside>
+  </main>
+
+<script src="effects_pixel.js"></script>
+<script src="effects_overlay.js"></script>
+<script src="presets.js"></script>
+<script src="scripts.js"></script>
+
+</body>

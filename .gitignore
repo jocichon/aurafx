@@ -1,0 +1,25 @@
+# .gitignore — AuraFx
+# Keeps build output, IDE settings, and large media out of the repo.
+
+# CMake / C++ build output
+build/
+cmake-build-*/
+*.exe
+*.obj
+*.pdb
+*.ilk
+
+# IDE settings
+.idea/
+.vs/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large media (host videos elsewhere and link to them)
+*.mp4
+*.mov
+*.pptx
